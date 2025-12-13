@@ -739,7 +739,7 @@ asciidoc.install(4);
 <span id="author">Aleksandr Zenkov</span><br />
 <span id="email"><code>&lt;<a href="mailto:webmaster@feardc.net">webmaster@feardc.net</a>&gt;</code></span><br />
 <span id="revnumber">version 1.5,</span>
-<span id="revdate">2025-04-05</span>
+<span id="revdate">2025-12-13</span>
 <div id="toc">
   <div id="toctitle">Table of Contents</div>
   <noscript><p><b>JavaScript must be enabled in your browser to display the table of contents.</b></p></noscript>
@@ -800,7 +800,7 @@ Ptokax wiki: <a href="http://wiki.ptokax.org/doku.php?id=dcprotocol">http://wiki
 </p>
 </li>
 </ul></div>
-<div class="paragraph"><p>This document was compiled on 2025-05-23 using AsciiDoc3 3.2.3 by Aleksandr Zenkov.</p></div>
+<div class="paragraph"><p>This document was compiled on 2025-12-13 using AsciiDoc3 3.2.3 by Aleksandr Zenkov.</p></div>
 </div>
 </div>
 <div class="sect1">
@@ -810,7 +810,7 @@ Ptokax wiki: <a href="http://wiki.ptokax.org/doku.php?id=dcprotocol">http://wiki
 and older versions can be downloaded from <a href="https://github.com/dc-protocols/nmdc/blob/main/NMDC.txt">https://github.com/dc-protocols/nmdc/blob/main/NMDC.txt</a></p></div>
 <div class="sect2">
 <h3 id="_version_1_5">3.1. Version 1.5</h3>
-<div class="paragraph"><p>Aleksandr Zenkov &lt;<a href="mailto:webmaster@feardc.net">webmaster@feardc.net</a>&gt;, 2025-04-05</p></div>
+<div class="paragraph"><p>Aleksandr Zenkov &lt;<a href="mailto:webmaster@feardc.net">webmaster@feardc.net</a>&gt;, 2025-12-13</p></div>
 <div class="ulist"><ul>
 <li>
 <p>
@@ -870,6 +870,16 @@ Added new connection types
 <li>
 <p>
 Fixed $MyINFO status bytes
+</p>
+</li>
+<li>
+<p>
+Added $MyNick command
+</p>
+</li>
+<li>
+<p>
+Fixed $ZOn command syntax
 </p>
 </li>
 </ul></div>
@@ -2391,7 +2401,27 @@ If a user desire to disconnect from a hub, the client should simply terminate th
 </div></div>
 </div>
 <div class="sect3">
-<h4 id="_lock">4.4.38. $Lock</h4>
+<h4 id="_mynick">4.4.38. $MyNick</h4>
+<div class="exampleblock">
+<div class="content">
+<div class="literalblock">
+<div class="content">
+<pre><code>$MyNick _nick|</code></pre>
+</div></div>
+</div></div>
+<div class="paragraph"><p>Contexts: Client &#8594; Client</p></div>
+<div class="paragraph"><p>Inform nickname of the user in a client to client connection.</p></div>
+<div class="paragraph"><p>Example:</p></div>
+<div class="exampleblock">
+<div class="content">
+<div class="literalblock">
+<div class="content">
+<pre><code>$MyNick peter|</code></pre>
+</div></div>
+</div></div>
+</div>
+<div class="sect3">
+<h4 id="_lock">4.4.39. $Lock</h4>
 <div class="exampleblock">
 <div class="content">
 <div class="literalblock">
@@ -2441,7 +2471,7 @@ $Lock EXTENDEDPROTOCOL_NMDC_TLS_2903 Pk=Verlihub 1.5.0.0|</code></pre>
 </div></div>
 </div>
 <div class="sect3">
-<h4 id="_key">4.4.39. $Key</h4>
+<h4 id="_key">4.4.40. $Key</h4>
 <div class="exampleblock">
 <div class="content">
 <div class="literalblock">
@@ -2499,7 +2529,7 @@ The <strong>_key</strong> calculation is the same, but the special number "5" in
 </div></div>
 </div>
 <div class="sect3">
-<h4 id="_multiconnecttome">4.4.40. $MultiConnectToMe</h4>
+<h4 id="_multiconnecttome">4.4.41. $MultiConnectToMe</h4>
 <div class="exampleblock">
 <div class="content">
 <div class="literalblock">
@@ -2522,7 +2552,7 @@ Some implementations would send <strong>$MultiConnectToMe</strong> commands even
 </div></div>
 </div>
 <div class="sect3">
-<h4 id="_multisearch">4.4.41. $MultiSearch</h4>
+<h4 id="_multisearch">4.4.42. $MultiSearch</h4>
 <div class="exampleblock">
 <div class="content">
 <div class="literalblock">
@@ -2695,7 +2725,7 @@ cellspacing="0" cellpadding="4">
 <div class="content">
 <div class="literalblock">
 <div class="content">
-<pre><code>$HubINFO _name$_address:_port$_description$_max_users$_min_share$_min_slots$_max_hubs$_hub_type$_hubowner_login$_hub_category$_char_encoding|</code></pre>
+<pre><code>$HubINFO _name$_address:_port$_description$_max_users$_min_share$_min_slots$_max_hubs$_hub_type$_owner_login$_hub_category$_char_encoding|</code></pre>
 </div></div>
 </div></div>
 <div class="paragraph"><p>Contexts: Hub &#8594; Pinger</p></div>
@@ -2703,7 +2733,7 @@ cellspacing="0" cellpadding="4">
 Description changes often on some hubs so this helps with updating it.</p></div>
 <div class="paragraph"><p>Max users, min share, min slots and maximum number of open hubs for the client helps users to find suitable hubs.</p></div>
 <div class="paragraph"><p>Hub type gives information about the hub software and script which gave the information.</p></div>
-<div class="paragraph"><p>Hubowner login is meant to help hubowners to edit information about their hub directly from the hublist portal.
+<div class="paragraph"><p>Owner login is meant to help hubowners to edit information about their hub directly from the hublist portal.
 It is usually an email address where the account/password information should be sent.</p></div>
 <div class="paragraph"><p>Hub category provides information about hub categorization such as Public, Private, Chatonly, Failover and Redirect.</p></div>
 <div class="paragraph"><p>Character encoding provides information about character encoding currently used on hub, this helps a hublist to display correctly encoded hub information such as hub name, description, <strong>$MyINFO</strong>, when converting texts to UTF-8.</p></div>
@@ -3115,7 +3145,7 @@ cellspacing="0" cellpadding="4">
 <div class="content">
 <div class="literalblock">
 <div class="content">
-<pre><code>$ZOn _blob|</code></pre>
+<pre><code>$ZOn|_blob</code></pre>
 </div></div>
 </div></div>
 <div class="paragraph"><p>This command&#8217;s intention is to compress (with ZLib) data to decrease bandwidth use.
@@ -4514,7 +4544,7 @@ cellspacing="0" cellpadding="4">
 <div id="footer">
 <div id="footer-text">
 Version 1.5<br />
-Last updated 2025-05-23 17:27:05 CEST
+Last updated 2025-12-13 20:00:44 CET
 </div>
 </div>
 </body>
