@@ -738,8 +738,8 @@ asciidoc.install(4);
 <h1>NMDC Protocol</h1>
 <span id="author">Aleksandr Zenkov</span><br />
 <span id="email"><code>&lt;<a href="mailto:webmaster@feardc.net">webmaster@feardc.net</a>&gt;</code></span><br />
-<span id="revnumber">version 1.5,</span>
-<span id="revdate">2025-12-13</span>
+<span id="revnumber">version 1.6,</span>
+<span id="revdate">2026-00-00</span>
 <div id="toc">
   <div id="toctitle">Table of Contents</div>
   <noscript><p><b>JavaScript must be enabled in your browser to display the table of contents.</b></p></noscript>
@@ -800,7 +800,7 @@ Ptokax wiki: <a href="http://wiki.ptokax.org/doku.php?id=dcprotocol">http://wiki
 </p>
 </li>
 </ul></div>
-<div class="paragraph"><p>This document was compiled on 2025-12-13 using AsciiDoc3 3.2.3 by Aleksandr Zenkov.</p></div>
+<div class="paragraph"><p>This document was compiled on 2026-05-26 using AsciiDoc3 3.2.3 by Aleksandr Zenkov.</p></div>
 </div>
 </div>
 <div class="sect1">
@@ -809,7 +809,18 @@ Ptokax wiki: <a href="http://wiki.ptokax.org/doku.php?id=dcprotocol">http://wiki
 <div class="paragraph"><p>The latest draft of the next version of this document as well as intermediate
 and older versions can be downloaded from <a href="https://github.com/dc-protocols/nmdc/blob/main/NMDC.txt">https://github.com/dc-protocols/nmdc/blob/main/NMDC.txt</a></p></div>
 <div class="sect2">
-<h3 id="_version_1_5">3.1. Version 1.5</h3>
+<h3 id="_version_1_6_in_development">3.1. Version 1.6 (in development)</h3>
+<div class="paragraph"><p>Aleksandr Zenkov &lt;<a href="mailto:webmaster@feardc.net">webmaster@feardc.net</a>&gt;, 2026-00-00</p></div>
+<div class="ulist"><ul>
+<li>
+<p>
+Added a terminology section with Base32 note
+</p>
+</li>
+</ul></div>
+</div>
+<div class="sect2">
+<h3 id="_version_1_5">3.2. Version 1.5</h3>
 <div class="paragraph"><p>Aleksandr Zenkov &lt;<a href="mailto:webmaster@feardc.net">webmaster@feardc.net</a>&gt;, 2025-12-13</p></div>
 <div class="ulist"><ul>
 <li>
@@ -885,7 +896,7 @@ Fixed $ZOn command syntax
 </ul></div>
 </div>
 <div class="sect2">
-<h3 id="_version_1_4">3.2. Version 1.4</h3>
+<h3 id="_version_1_4">3.3. Version 1.4</h3>
 <div class="paragraph"><p>Fredrik Ullner &lt;<a href="mailto:ullner@gmail.com">ullner@gmail.com</a>&gt;, 2013-12-20</p></div>
 <div class="ulist"><ul>
 <li>
@@ -901,7 +912,7 @@ Added note on $ADCGet&#8217;s use of ADC fields
 </ul></div>
 </div>
 <div class="sect2">
-<h3 id="_version_1_3">3.3. Version 1.3</h3>
+<h3 id="_version_1_3">3.4. Version 1.3</h3>
 <div class="paragraph"><p>Fredrik Ullner &lt;<a href="mailto:ullner@gmail.com">ullner@gmail.com</a>&gt;, 2013-03-09</p></div>
 <div class="ulist"><ul>
 <li>
@@ -967,7 +978,7 @@ Added URI scheme description
 </ul></div>
 </div>
 <div class="sect2">
-<h3 id="_version_1_2">3.4. Version 1.2</h3>
+<h3 id="_version_1_2">3.5. Version 1.2</h3>
 <div class="paragraph"><p>Fredrik Ullner &lt;<a href="mailto:ullner@gmail.com">ullner@gmail.com</a>&gt;, 2013-01-16</p></div>
 <div class="ulist"><ul>
 <li>
@@ -1013,7 +1024,7 @@ Changed $MyINFO according to how the flag is used
 </ul></div>
 </div>
 <div class="sect2">
-<h3 id="_version_1_1">3.5. Version 1.1</h3>
+<h3 id="_version_1_1">3.6. Version 1.1</h3>
 <div class="paragraph"><p>Fredrik Ullner &lt;<a href="mailto:ullner@gmail.com">ullner@gmail.com</a>&gt;, 2013-01-02</p></div>
 <div class="ulist"><ul>
 <li>
@@ -1024,7 +1035,7 @@ Added additional commands and extensions to document
 </ul></div>
 </div>
 <div class="sect2">
-<h3 id="_version_1_0">3.6. Version 1.0</h3>
+<h3 id="_version_1_0">3.7. Version 1.0</h3>
 <div class="paragraph"><p>Fredrik Ullner &lt;<a href="mailto:ullner@gmail.com">ullner@gmail.com</a>&gt;</p></div>
 <div class="ulist"><ul>
 <li>
@@ -2814,7 +2825,7 @@ This command consist of separate smaller parts which all have a 1-byte identifie
 <div class="paragraph"><p>The order in which parts are sent is free to choose, but tag parts should be grouped together.</p></div>
 <div class="paragraph"><p>Add <strong>IN</strong> to the <strong>$Supports</strong> to indicate support for this.</p></div>
 <div class="paragraph"><p>This command deprecates <strong>$OpList</strong> and <strong>$BotList</strong>.</p></div>
-<div class="paragraph"><p>A client tag has only one identiifer indicating it is concerning the tag, but all parts of this tag also have their own 1-byte identifier.
+<div class="paragraph"><p>A client tag has only one identifier indicating it is concerning the tag, but all parts of this tag also have their own 1-byte identifier.
 In the tag, the parts are delimited with a space ( ).</p></div>
 <div class="paragraph"><p>The data consist of two elements: identifier and its data.</p></div>
 <div class="paragraph"><p>The following table lists the identifiers:</p></div>
@@ -2928,7 +2939,7 @@ cellspacing="0" cellpadding="4">
 <div class="literalblock">
 <div class="content">
 <pre><code>$IN john$Ts3|
-$IN john$Tc++ v0.882|</code></pre>
+$IN john$Tdc++ v0.882|</code></pre>
 </div></div>
 </div></div>
 <div class="paragraph"><p>The status is a 32-bit integers where the bits are according to the following table:</p></div>
@@ -2955,7 +2966,7 @@ cellspacing="0" cellpadding="4">
 </tr>
 <tr>
 <td align="left" valign="top"><p class="table">3</p></td>
-<td align="left" valign="top"><p class="table">USer is server</p></td>
+<td align="left" valign="top"><p class="table">User is server</p></td>
 </tr>
 <tr>
 <td align="left" valign="top"><p class="table">4</p></td>
@@ -2997,7 +3008,7 @@ Once this bit is set, and the hub receives a <strong>$To:</strong> string for a 
 A client having this bit set, should automatically reset this bit when sending a pm itself.
 Ideally, newer clients supporting <strong>IN</strong>, may prevent themselves from sending <strong>$To:</strong> strings to other clients having this bit set.
 The hub will always have the last the say in forwarding a PM or not.
-<strong>$To:</strong> strings generated by the hubsoft to the client are not included in this and will be send regardlessly of status (i.e. messages from bots).</p></div>
+<strong>$To:</strong> strings generated by the hubsoft to the client are not included in this and will be sent regardlessly of status (i.e. messages from bots).</p></div>
 </div>
 <div class="sect3">
 <h4 id="_mcto">4.5.12. $MCTo:</h4>
@@ -4357,10 +4368,35 @@ We are hoping to finish this last part of the implementation very soon.</p></div
 </div>
 </div>
 <div class="sect1">
-<h2 id="_examples">5. Examples</h2>
+<h2 id="_terminology">5. Terminology</h2>
+<div class="sectionbody">
+<div class="tableblock">
+<table rules="all"
+frame="border"
+cellspacing="0" cellpadding="4">
+<col />
+<col />
+<thead>
+<tr>
+<th align="left" valign="top">Term   </th>
+<th align="left" valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p class="table">Base32</p></td>
+<td align="left" valign="top"><p class="table">An encoding used by the protocol, see RFC 4648 for more information about Base32. Note that the Base32 implementation in NMDC is never padded.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_examples">6. Examples</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_client_hub_connection">5.1. Client – Hub connection</h3>
+<h3 id="_client_hub_connection">6.1. Client – Hub connection</h3>
 <div class="paragraph"><p>See respective command for description of command and parameters.</p></div>
 <div class="tableblock">
 <table rules="all"
@@ -4464,7 +4500,7 @@ cellspacing="0" cellpadding="4">
 </div>
 </div>
 <div class="sect2">
-<h3 id="_client_client_connection">5.2. Client – Client connection</h3>
+<h3 id="_client_client_connection">6.2. Client – Client connection</h3>
 <div class="paragraph"><p>Note the connecting client is the client, but that the server speaks first.</p></div>
 <div class="paragraph"><p>See respective command for description of command and parameters.</p></div>
 <div class="tableblock">
@@ -4535,7 +4571,7 @@ cellspacing="0" cellpadding="4">
 </div>
 </div>
 <div class="sect1">
-<h2 id="_license">6. License</h2>
+<h2 id="_license">7. License</h2>
 <div class="sectionbody">
 <div class="paragraph"><p>This document is licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPLv3 license</a>.</p></div>
 </div>
@@ -4543,8 +4579,8 @@ cellspacing="0" cellpadding="4">
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.5<br />
-Last updated 2025-12-13 20:00:44 CET
+Version 1.6<br />
+Last updated 2026-05-26 20:35:02 CEST
 </div>
 </div>
 </body>
